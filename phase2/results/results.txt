@@ -1,0 +1,33 @@
+Mode: naive  |  Model: q4  |  Concurrency: 1  |  Requests: 10
+────────────────────────────────────────────────────────────
+
+TTFT (ms)         p50=173.8  p95=244.0  p99=244.0
+Queue wait (ms)   p50=0.0  p95=0.1  p99=0.1
+Total (ms)        p50=6819.6  p95=7966.3  p99=7966.3
+Throughput        0.19 req/s   avg 19.4 tok/s
+
+Mode: batched  |  Model: q4  |  Concurrency: 1  |  Requests: 10
+────────────────────────────────────────────────────────────
+
+TTFT (ms)         p50=173.4  p95=254.3  p99=254.3
+Queue wait (ms)   p50=20.4  p95=21.3  p99=21.3
+Total (ms)        p50=6869.1  p95=7989.2  p99=7989.2
+Throughput        0.19 req/s   avg 19.4 tok/s
+
+Mode: naive  |  Model: q4  |  Concurrency: 5  |  Requests: 10
+────────────────────────────────────────────────────────────
+
+TTFT (ms)         p50=174.0  p95=268.1  p99=268.1
+Queue wait (ms)   p50=17061.9  p95=22189.7  p99=22189.7
+Total (ms)        p50=23211.2  p95=29703.1  p99=29703.1
+Throughput        0.19 req/s   avg 19.4 tok/s
+
+Mode: batched  |  Model: q4  |  Concurrency: 5  |  Requests: 10
+────────────────────────────────────────────────────────────
+
+TTFT (ms)         p50=175.2  p95=268.3  p99=268.3
+Queue wait (ms)   p50=14697.2  p95=22463.5  p99=22463.5
+Total (ms)        p50=22634.0  p95=28680.9  p99=28680.9
+Throughput        0.19 req/s   avg 19.4 tok/s
+
+
