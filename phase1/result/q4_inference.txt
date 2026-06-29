@@ -1,0 +1,26 @@
+Loading q4 model from qwen3-4b-q4_k_m.gguf ...
+Loaded in 2.60s
+────────────────────────────────────────────────────────────
+  Baseline generation — Q4 model  (avg of 3 runs)
+────────────────────────────────────────────────────────────
+
+[short] prompt (30 chars)
+  TTFT:         93.7ms
+  Decode time:  10434.1ms
+  Total:        10527.8ms
+  Tokens:       201 @ 19.3 tok/s
+  Output:       Also, could you explain why the capital is located there and mention any notable landmarks in Paris...
+
+[medium] prompt (61 chars)
+  TTFT:         90.9ms
+  Decode time:  10471.2ms
+  Total:        10562.1ms
+  Tokens:       201 @ 19.2 tok/s
+  Output:       The first paragraph should explain the main features of TCP, and the second paragraph should explai...
+
+[long] prompt (162 chars)
+  TTFT:         95.5ms
+  Decode time:  10449.3ms
+  Total:        10544.7ms
+  Tokens:       201 @ 19.2 tok/s
+  Output:       Make sure to explain the underlying data structures and algorithms used in hash tables, and how the...

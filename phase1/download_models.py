@@ -10,11 +10,11 @@ MODELS_DIR = Path(__file__).parent.parent / "models"
 MODELS_DIR.mkdir(exist_ok=True)
 
 # Qwen3-4B GGUFs — hosted by bartowski, widely used and well-maintained
-REPO = "bartowski/Qwen3-4B-Instruct-GGUF"
+REPO = "bartowski/Qwen_Qwen3-4B-GGUF"
 
 FILES = {
-    "q4": ("Qwen3-4B-Instruct-Q4_K_M.gguf", "qwen3-4b-q4_k_m.gguf"),
-    "q8": ("Qwen3-4B-Instruct-Q8_0.gguf", "qwen3-4b-q8_0.gguf"),
+    "q4": ("Qwen_Qwen3-4B-Q4_K_M.gguf", "qwen3-4b-q4_k_m.gguf"),
+    "q8": ("Qwen_Qwen3-4B-Q8_0.gguf", "qwen3-4b-q8_0.gguf"),
 }
 
 def download(quant: str):
@@ -31,8 +31,9 @@ def download(quant: str):
         local_dir=str(MODELS_DIR),
         local_dir_use_symlinks=False,
     )
-    # rename to our canonical name
-    Path(path).rename(dest)
+    downloaded = Path(path)
+    if downloaded != dest:
+        downloaded.rename(dest)
     print(f"Saved to {dest}")
     return dest
 

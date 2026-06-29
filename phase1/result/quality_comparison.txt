@@ -1,0 +1,849 @@
+QUANTIZATION QUALITY COMPARISON
+Score each response: 1=wrong/incoherent  2=correct but incomplete  3=correct and complete
+================================================================================
+
+Memory footprint:  Q4 = 2989 MB   Q8 = 4311 MB
+
+────────────────────────────────────────────────────────────────────────────────
+[fact-1] What is the speed of light in a vacuum?
+
+Q4 (19.2 tok/s, TTFT 175.1ms):
+The speed of light in a vacuum is a fundamental constant in physics and is denoted by the symbol **c**. Its exact value is:
+
+**299,792,458 meters per second (m/s)**.
+
+This value is defined as exactly **299,792,458 m/s**, and it is the maximum speed at which all energy, matter, and information in the universe can travel. It is a fixed constant and is used in many equations in physics, including Einstein's theory of relativity.
+
+Q8 (12.4 tok/s, TTFT 163.5ms):
+The speed of light in a vacuum is a fundamental constant of nature and is exactly **299,792,458 meters per second** (m/s). This value is denoted by the symbol **c** in physics.
+
+This speed is the maximum speed at which all energy, matter, and information in the universe can travel. It is a key component in many areas of physics, including Einstein's theory of relativity.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[fact-2] Who wrote the novel '1984'?
+
+Q4 (19.3 tok/s, TTFT 177.0ms):
+The novel *1984* was written by **George Orwell**. Published in 1949, it is a dystopian novel that explores themes of totalitarianism, surveillance, and the manipulation of truth. The protagonist, Winston Smith, lives in a totalitarian regime called Airstrip One, where the government, led by the Party, exerts complete control over its citizens.
+
+Q8 (12.5 tok/s, TTFT 161.6ms):
+The novel *1984* was written by **George Orwell**. It was published in 1949 and is one of his most famous works, known for its exploration of themes such as totalitarianism, surveillance, and the manipulation of truth.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[fact-3] What does HTTP stand for?
+
+Q4 (19.5 tok/s, TTFT 170.9ms):
+HTTP stands for **HyperText Transfer Protocol**.
+
+It is the protocol used to transfer data over the web. HTTP is the foundation of data communication for the World Wide Web (WWW), enabling browsers to communicate with servers to retrieve web pages, images, videos, and other resources.
+
+Q8 (12.6 tok/s, TTFT 159.0ms):
+HTTP stands for **HyperText Transfer Protocol**. It is the standard protocol used for transferring data over the web. HTTP allows web browsers to communicate with web servers to request and receive web pages, images, videos, and other types of files.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[fact-4] What year did the Berlin Wall fall?
+
+Q4 (19.4 tok/s, TTFT 170.3ms):
+The Berlin Wall fell on **November 9, 1989**. This event marked the beginning of the end of the division of Berlin between East and West, and it was a significant moment in the collapse of the Eastern Bloc during the Cold War.
+
+Q8 (12.6 tok/s, TTFT 158.2ms):
+The Berlin Wall fell on **November 9, 1989**. This event marked the beginning of the end of the division of Germany after World War II and was a significant moment in the collapse of the Eastern Bloc during the Cold War.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[reason-1] If a train travels 60km/h for 2.5 hours, how far does it go? Show your working.
+
+Q4 (18.9 tok/s, TTFT 301.5ms):
+To find out how far the train travels, we can use the formula:
+
+$$
+\text{Distance} = \text{Speed} \times \text{Time}
+$$
+
+Given:
+- Speed = 60 km/h  
+- Time = 2.5 hours  
+
+Now, substitute the values into the formula:
+
+$$
+\text{Distance} = 60 \, \text{km/h} \times 2.5 \, \text{hours}
+$$
+
+$$
+\text{Distance} = 150 \, \text{km}
+$$
+
+**Answer:** The train travels **150 kilometers**.
+
+Q8 (12.4 tok/s, TTFT 268.6ms):
+To find the distance a train travels, we use the formula:
+
+$$
+\text{Distance} = \text{Speed} \times \text{Time}
+$$
+
+Given:
+- Speed = 60 km/h
+- Time = 2.5 hours
+
+Now, substitute the values into the formula:
+
+$$
+\text{Distance} = 60 \, \text{km/h} \times 2.5 \, \text{hours}
+$$
+
+$$
+\text{Distance} = 150 \, \text{km}
+$$
+
+**Answer:** The train travels **150 kilometers**.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[reason-2] I have 3 red and 5 blue balls in a bag. I draw two without replacement. What is the probability both are red?
+
+Q4 (18.6 tok/s, TTFT 297.9ms):
+We are given:
+
+- 3 red balls
+- 5 blue balls
+- Total = 3 + 5 = **8 balls**
+- We draw **2 balls without replacement**
+
+We want to find the **probability that both balls are red**.
+
+---
+
+### Step 1: Total number of ways to draw 2 balls from 8
+
+$$
+\text{Total ways} = \binom{8}{2} = \frac{8 \times 7}{2} = 28
+$$
+
+---
+
+### Step 2: Number of ways to draw 2 red balls from 3 red balls
+
+$$
+\text{Ways to choose 2 red balls} = \binom{3}{2} = \frac{3 \times 2}{2} = 3
+$$
+
+---
+
+### Step 3: Probability that both balls are red
+
+$$
+P(\text{both red}) = \frac{\text{Ways to choose 2 red balls}}{\text{Total ways to choose 2 balls}} = \frac{3}{28}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$
+
+Q8 (12.2 tok/s, TTFT 269.7ms):
+You have:
+
+- 3 red balls  
+- 5 blue balls  
+- Total = 3 + 5 = **8 balls**
+
+You draw **2 balls without replacement**.  
+We want the probability that **both are red**.
+
+---
+
+### Step 1: Total number of ways to draw 2 balls from 8
+
+$$
+\text{Total ways} = \binom{8}{2} = \frac{8 \times 7}{2} = 28
+$$
+
+---
+
+### Step 2: Number of ways to draw 2 red balls from 3 red balls
+
+$$
+\text{Ways to choose 2 red balls} = \binom{3}{2} = \frac{3 \times 2}{2} = 3
+$$
+
+---
+
+### Step 3: Probability that both are red
+
+$$
+P(\text{both red}) = \frac{\text{Ways to choose 2 red balls}}{\text{Total ways to choose 2 balls}} = \frac{3}{28}
+$$
+
+---
+
+### ✅ Final Answer:
+
+$$
+\boxed{\frac{3}{28}}
+$$
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[reason-3] A is taller than B. B is taller than C. Is A taller than C? Explain.
+
+Q4 (19.1 tok/s, TTFT 183.6ms):
+Yes, **A is taller than C**.
+
+### Explanation:
+
+We are given two statements:
+
+1. **A is taller than B**  
+2. **B is taller than C**
+
+From these two statements, we can deduce the following:
+
+- Since A is taller than B, and B is taller than C, it follows that A is taller than C as well.
+
+This is a classic example of **transitive reasoning** in mathematics and logic. If **A > B** and **B > C**, then it must be true that **A > C**.
+
+### Conclusion:
+**Yes, A is taller than C.**
+
+Q8 (12.5 tok/s, TTFT 173.9ms):
+Yes, **A is taller than C**.
+
+### Explanation:
+
+We are given two statements:
+
+1. **A is taller than B**  
+2. **B is taller than C**
+
+From these two statements, we can deduce the following:
+
+- Since A is taller than B, and B is taller than C, it follows that A is taller than C as well.
+
+This is a classic example of **transitive reasoning**. In logic, if **A > B** and **B > C**, then it must be true that **A > C**.
+
+### Conclusion:
+Yes, **A is taller than C**.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[code-1] Write a Python function that returns the nth Fibonacci number using memoization.
+
+Q4 (18.7 tok/s, TTFT 180.0ms):
+Sure! Here's a Python function that returns the **nth Fibonacci number** using **memoization** (to optimize performance by storing previously computed results):
+
+```python
+def fibonacci(n, memo={}):
+    # Base cases
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+
+    # Check if the value is already computed
+    if n in memo:
+        return memo[n]
+
+    # Recursive call with memoization
+    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo)
+    return memo[n]
+```
+
+### Example Usage:
+
+```python
+print(fibonacci(10))  # Output: 55
+print(fibonacci(20))  # Output: 6765
+```
+
+### Explanation:
+
+- The function uses a dictionary `memo` to store previously computed Fibonacci numbers.
+- This avoids redundant recursive calls and significantly improves performance, especially for large values of `n`.
+- The time complexity becomes **O(n)** with memoization, instead of **O(2^n)** without it.
+
+Let me know if you'd like a version using **caching decorators** (like `lru_cache`) instead!
+
+Q8 (12.3 tok/s, TTFT 165.8ms):
+Sure! Here's a Python function that returns the **nth Fibonacci number** using **memoization** (to optimize performance by storing previously computed results).
+
+We'll use the `functools.lru_cache` decorator for memoization, which is efficient and easy to use.
+
+```python
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
+```
+
+### How to use it:
+
+```python
+print(fibonacci(10))  # Output: 55
+```
+
+### Explanation:
+
+- `@lru_cache(maxsize=None)` is a decorator that caches the results of the function calls.
+- The base cases are:
+  - `fibonacci(0) = 0`
+  - `fibonacci(1) = 1`
+- For `n > 1`, it returns the sum of the two previous Fibonacci numbers.
+- This approach significantly improves performance for large values of `n` by avoiding redundant calculations.
+
+Let me know if you'd like a version without using `lru_cache` (e.g., using a dictionary for memoization).
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[code-2] Write a SQL query to find the top 3 customers by total order value from an orders table with columns: customer_id, amount.
+
+Q4 (19.0 tok/s, TTFT 296.8ms):
+Here's a SQL query to find the top 3 customers by total order value from an `orders` table with columns `customer_id` and `amount`:
+
+```sql
+SELECT 
+    customer_id, 
+    SUM(amount) AS total_order_value
+FROM 
+    orders
+GROUP BY 
+    customer_id
+ORDER BY 
+    total_order_value DESC
+LIMIT 3;
+```
+
+### Explanation:
+- `SUM(amount) AS total_order_value`: Calculates the total amount spent by each customer.
+- `GROUP BY customer_id`: Groups the results by each customer.
+- `ORDER BY total_order_value DESC`: Sorts the customers in descending order of their total order value.
+- `LIMIT 3`: Returns only the top 3 customers.
+
+This query will return the top 3 customers along with their total order values.
+
+Q8 (12.4 tok/s, TTFT 267.4ms):
+Here's a SQL query to find the top 3 customers by total order value from an `orders` table with columns `customer_id` and `amount`:
+
+```sql
+SELECT customer_id, SUM(amount) AS total_order_value
+FROM orders
+GROUP BY customer_id
+ORDER BY total_order_value DESC
+LIMIT 3;
+```
+
+### Explanation:
+- `GROUP BY customer_id`: Aggregates the orders by each customer.
+- `SUM(amount) AS total_order_value`: Calculates the total amount for each customer.
+- `ORDER BY total_order_value DESC`: Sorts the customers by their total order value in descending order.
+- `LIMIT 3`: Returns only the top 3 customers.
+
+This query will return the top 3 customers along with their total order values.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[code-3] What is the time complexity of binary search and why?
+
+Q4 (18.6 tok/s, TTFT 175.4ms):
+The **time complexity of binary search** is **O(log n)**, where **n** is the number of elements in the sorted array or list being searched.
+
+---
+
+### **Why is the time complexity O(log n)?**
+
+Binary search is an efficient algorithm for finding an element in a **sorted** array or list. It works by repeatedly dividing the search interval in half, based on the value being searched for.
+
+Here’s a breakdown of why the time complexity is **O(log n)**:
+
+1. **Divide and Conquer Strategy**:
+   - Binary search works by dividing the array into two halves at each step.
+   - At each step, the search space is reduced by half.
+
+2. **Number of Steps**:
+   - In the worst case, binary search will take **log₂(n)** steps to reduce the search space to a single element or determine that the element is not present.
+   - This is because each step reduces the search space by a factor of 2.
+
+3. **Mathematical Justification**:
+   - The number of times you can divide a number **n** by 2 before reaching 1 is **log₂(n)**.
+   - For example:
+     - If n = 1024, log₂(1024) = 10 (since 2¹⁰ = 1024).
+     - So, binary search would take at most 10 steps
+
+Q8 (12.3 tok/s, TTFT 164.5ms):
+The **time complexity of binary search** is **O(log n)**, where **n** is the number of elements in the array or list being searched.
+
+---
+
+### **Why is the time complexity O(log n)?**
+
+Binary search works by **reducing the search space by half** in each step. Here's a breakdown of why it has logarithmic time complexity:
+
+1. **Binary search operates on a sorted array**.
+2. In each iteration:
+   - It compares the middle element of the current search interval with the target value.
+   - If the middle element is equal to the target, the search is complete.
+   - If the target is less than the middle element, the search continues in the left half.
+   - If the target is greater, the search continues in the right half.
+
+3. **Each step reduces the search space by half**:
+   - Start with `n` elements.
+   - After one step: `n/2` elements.
+   - After two steps: `n/4` elements.
+   - After `k` steps: `n / 2^k` elements.
+
+4. The search continues until the search space is reduced to 1 element or the target is found.
+
+5. The number of steps required to reduce the search space to 1 is the **logarithm base 2 of n**, i.e., `log₂(n)`.
+
+---
+
+### **Mathematical Justification**
+
+Score Q4: 3    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[explain-1] Explain what a database index is and when you would not want to use one.
+
+Q4 (18.6 tok/s, TTFT 183.3ms):
+A **database index** is a data structure that improves the speed of data retrieval operations on a database table. It works similarly to an index in a book — it allows the database to find the rows that match a particular condition more quickly, rather than scanning every row in the table.
+
+### How an Index Works:
+- An index is created on one or more columns of a table.
+- The index stores a sorted list of values from the selected columns, along with pointers to the actual data rows in the table.
+- When a query is executed, the database can use the index to quickly locate the relevant data instead of scanning the entire table.
+
+### When You Would **Not** Want to Use an Index:
+While indexes are generally beneficial, there are situations where using an index might be **counterproductive** or **not advisable**:
+
+1. **Frequent Write Operations**:
+   - If you frequently insert, update, or delete data, maintaining an index can be costly. Each write operation may require updating the index, which can slow things down.
+
+2. **Small Tables**:
+   - For very small tables, the overhead of maintaining an index may outweigh the benefits. The database might not benefit much from the index because the table is already small enough to be scanned quickly.
+
+3. **Highly Selective Queries**:
+   - If the query is not selective (i.e., it returns a large number of rows), the index may not help much. For example
+
+Q8 (12.3 tok/s, TTFT 167.0ms):
+A **database index** is a data structure that improves the speed of data retrieval operations on a database table. It works similarly to an index in a book — it allows the database to find rows quickly without scanning the entire table. Indexes are created on one or more columns of a table and are stored separately from the data itself.
+
+### How Indexes Work:
+- When you create an index on a column, the database creates a sorted structure (like a B-tree) that maps the values in that column to the corresponding rows in the table.
+- When a query is executed, the database can use the index to quickly locate the data instead of scanning the entire table.
+
+### When You Would **Not** Want to Use an Index:
+While indexes are generally beneficial, there are situations where using them is not advisable:
+
+1. **Frequent Updates**:
+   - If a table is frequently updated (inserts, updates, deletes), maintaining an index can be costly. Every time data changes, the index must also be updated, which can slow down write operations.
+
+2. **Large Tables**:
+   - Indexes take up disk space and can slow down read operations if the table is too large. For very large tables, the overhead of maintaining an index might outweigh the performance benefits.
+
+3. **Low Selectivity**:
+   - If an index is on a column with many duplicate values (e.g., a column with many `NULL` values or a column with
+
+Score Q4: 2    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[explain-2] What is the difference between a process and a thread?
+
+Q4 (18.7 tok/s, TTFT 175.4ms):
+The difference between a **process** and a **thread** lies in how they manage resources, execution, and communication within a computer program. Here's a clear breakdown:
+
+---
+
+### **1. Process**
+A **process** is an instance of a program that is currently running. It is a **complete, independent execution environment**.
+
+#### Key Characteristics:
+- **Independent Execution**: Each process has its own memory space, resources, and execution environment.
+- **Isolation**: Processes are isolated from each other, meaning one process cannot directly access another's memory or resources.
+- **Resource Allocation**: Each process is given its own set of system resources (e.g., memory, file handles, etc.).
+- **Start and End**: A process starts when the program is launched and ends when it completes or is terminated.
+- **Communication**: Processes communicate through inter-process communication (IPC) mechanisms like pipes, sockets, or shared memory.
+
+#### Example:
+- A web browser is a process.
+- A word processor is another process.
+
+---
+
+### **2. Thread**
+A **thread** is a **lightweight sub-process** within a process. It is a sequence of instructions that can be executed concurrently with other threads in the same process.
+
+#### Key Characteristics:
+- **Shared Resources**: Threads within the same process share the same memory space, resources, and execution environment.
+- **Lightweight**: Threads are lighter in terms of resource usage compared to processes. Creating and managing threads is
+
+Q8 (12.2 tok/s, TTFT 162.3ms):
+The difference between a **process** and a **thread** lies in how they manage resources and execute tasks in a computer program. Here's a clear breakdown of the key differences:
+
+---
+
+### 🔹 **Process**
+- **Definition**: A **process** is an instance of a program in execution. It includes the program code, data, and the state of the program (e.g., registers, stack, heap).
+- **Resource Allocation**: Each process has its own **private memory space** and **resources** (like file descriptors, memory, etc.).
+- **Execution**: A process can have **multiple threads**, but each thread is part of the same process.
+- **Communication**: Threads within the same process can **communicate easily** because they share the same memory space.
+- **Isolation**: Processes are **isolated** from each other, meaning a crash in one process doesn’t affect others.
+- **Overhead**: Creating a new process is **more expensive** in terms of system resources (memory, CPU, etc.) compared to threads.
+- **Example**: A web browser is a process that may have multiple threads for rendering, scripting, and network requests.
+
+---
+
+### 🔹 **Thread**
+- **Definition**: A **thread** is the **smallest unit of execution** within a process. It shares the same memory space and resources as other threads in the same process.
+- **Resource Allocation**: Threads **share the same memory space** and
+
+Score Q4: 2    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[explain-3] Explain what happens when you type a URL into a browser and press Enter. Be concise.
+
+Q4 (19.1 tok/s, TTFT 183.5ms):
+When you type a URL into a browser and press Enter, the following happens:
+
+1. **DNS Lookup**: The browser translates the domain name (e.g., `example.com`) into an IP address using DNS.
+2. **TCP Connection**: The browser establishes a TCP connection with the server using the IP address.
+3. **HTTP Request**: The browser sends an HTTP request to the server.
+4. **Server Response**: The server processes the request and sends back an HTTP response containing the webpage data.
+5. **Rendering**: The browser parses and renders the HTML, CSS, and JavaScript, displaying the webpage to the user.
+
+Q8 (12.5 tok/s, TTFT 172.6ms):
+When you type a URL into a browser and press Enter, the following happens:
+
+1. **DNS Lookup**: The browser translates the domain name (e.g., `example.com`) into an IP address using DNS.
+2. **TCP Connection**: The browser establishes a TCP connection to the server using the IP address.
+3. **HTTP Request**: The browser sends an HTTP request to the server.
+4. **Server Response**: The server processes the request and sends back an HTTP response, including the webpage content.
+5. **Rendering**: The browser parses and renders the webpage, displaying it to the user.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[explain-4] What is gradient descent?
+
+Q4 (18.2 tok/s, TTFT 170.0ms):
+**Gradient Descent** is an optimization algorithm used to **minimize a function** by iteratively moving in the direction of **steepest descent**, which is determined by the **gradient** of the function.
+
+---
+
+### 🔍 **What is a Gradient?**
+
+The **gradient** of a function is a vector that points in the direction of the **maximum rate of increase** of the function. For a function $ f(x) $ of one variable, the gradient is just the **derivative** $ f'(x) $. For a function of multiple variables, the gradient is a vector of partial derivatives.
+
+---
+
+### 🎯 **Goal of Gradient Descent**
+
+The goal of gradient descent is to find the **minimum value** of a function, often used in **machine learning** to minimize the **cost function** (e.g., loss function).
+
+---
+
+### 🧮 **How Gradient Descent Works**
+
+1. **Initialize** a parameter (e.g., $ \theta $) with a random value.
+2. **Compute the gradient** of the function with respect to the parameter.
+3. **Update the parameter** in the direction opposite to the gradient (i.e., subtract the gradient multiplied by a learning rate).
+4. **Repeat** steps 2 and 3 until the function reaches a minimum or a stopping criterion is met.
+
+---
+
+### 📈 **Mathematical Formulation**
+
+For a function $ f(\theta) $,
+
+Q8 (12.1 tok/s, TTFT 157.6ms):
+**Gradient Descent** is an optimization algorithm used to **minimize a function** by iteratively moving in the direction of **steepest descent**, which is determined by the **negative of the gradient** (the vector of partial derivatives) of the function at the current point.
+
+---
+
+### 🔍 **What is it used for?**
+
+Gradient descent is widely used in **machine learning** and **data science** to **minimize the loss function** (a function that measures how well a model is performing). The goal is to find the set of parameters (like weights in a neural network) that minimizes this loss.
+
+---
+
+### 🧮 **Mathematical Overview**
+
+Suppose we have a function $ f(x) $ that we want to minimize. The gradient descent algorithm updates the parameters $ x $ in the direction of the negative gradient:
+
+$$
+x_{n+1} = x_n - \eta \cdot \nabla f(x_n)
+$$
+
+Where:
+- $ x_n $ is the current value of the parameter.
+- $ \nabla f(x_n) $ is the gradient (vector of partial derivatives) of the function at $ x_n $.
+- $ \eta $ is the **learning rate**, a positive scalar that determines the step size at each iteration.
+
+---
+
+### 🧠 **Key Concepts**
+
+- **Gradient**: The slope of the function at a given point.
+- **Learning Rate (η)**
+
+Score Q4: 2    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[instruct-1] List exactly 5 sorting algorithms, one per line, with no extra text.
+
+Q4 (19.6 tok/s, TTFT 181.3ms):
+Bubble Sort  
+Selection Sort  
+Insertion Sort  
+Merge Sort  
+Quick Sort
+
+Q8 (12.7 tok/s, TTFT 169.5ms):
+Bubble Sort  
+Selection Sort  
+Insertion Sort  
+Merge Sort  
+Quick Sort
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[instruct-2] Translate 'The quick brown fox jumps over the lazy dog' into French.
+
+Q4 (19.4 tok/s, TTFT 178.2ms):
+Le renard rapide et brune saute sur le chien paresseux.
+
+Q8 (12.6 tok/s, TTFT 166.5ms):
+Le rapide renard brun saute sur le chien paresseux.
+
+Score Q4: 2    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[instruct-3] Summarize the TCP/IP model in exactly 3 bullet points.
+
+Q4 (19.2 tok/s, TTFT 178.8ms):
+- The TCP/IP model is a framework used to understand and implement network communications, consisting of four layers: Application, Transport, Internet, and Link.  
+- It defines how data is transmitted over a network, from the application layer where data is generated, through transport and internet layers for routing, to the link layer for physical transmission.  
+- The model is widely used in the Internet and supports standard protocols like HTTP, FTP, and TCP, ensuring reliable and structured data communication.
+
+Q8 (12.6 tok/s, TTFT 163.6ms):
+- The TCP/IP model is a framework used to describe how data is transmitted over the internet, consisting of four layers: Application, Transport, Internet, and Link.  
+- It defines protocols and standards for communication between devices, ensuring reliable data transmission and addressing.  
+- It is the foundation of modern internet communication, enabling interoperability between different networks and devices.
+
+Score Q4: 3    Score Q8: 3
+
+────────────────────────────────────────────────────────────────────────────────
+[hard-1] What is the output of this Python code: print(0.1 + 0.2 == 0.3). Explain why.
+
+Q4 (18.6 tok/s, TTFT 299.4ms):
+The Python code:
+
+```python
+print(0.1 + 0.2 == 0.3)
+```
+
+**Output:**
+
+```
+False
+```
+
+### Explanation:
+
+This is a common issue with **floating-point arithmetic** in computers.
+
+#### Why does this happen?
+
+- **Floating-point numbers** (like `0.1`, `0.2`, and `0.3`) are represented in **binary** (base 2), not in decimal (base 10).
+- Many decimal fractions (like `0.1` or `0.2`) **cannot be represented exactly** as binary fractions. This leads to **small rounding errors** in their binary representations.
+- When you add `0.1` and `0.2` in Python, the actual result is not exactly `0.3` due to these rounding errors.
+- So, `0.1 + 0.2` is slightly **greater than** `0.3`, and thus the comparison `0.1 + 0.2 == 0.3` evaluates to `False`.
+
+#### Example:
+
+```python
+print(0.1 + 0.2)  # Output: 0.30000000000000004
+print(0.1 + 0.2 == 0.3)  # Output: False
+```
+
+### Solution:
+
+If you
+
+Q8 (12.2 tok/s, TTFT 266.7ms):
+The Python code:
+
+```python
+print(0.1 + 0.2 == 0.3)
+```
+
+**Output:**
+
+```
+False
+```
+
+### Explanation:
+
+This is a common issue with **floating-point arithmetic** in Python (and in many programming languages).
+
+#### Why does this happen?
+
+- **0.1** and **0.2** are **not** exactly representable as **binary floating-point numbers**.
+- When you add them together, the result is not exactly **0.3**, due to the way floating-point numbers are stored in binary (base-2).
+- The actual sum of `0.1 + 0.2` is something like **0.30000000000000004** (or very close to it), but not exactly **0.3**.
+
+#### Example:
+
+```python
+print(0.1 + 0.2)  # Output: 0.30000000000000004
+```
+
+So when you compare:
+
+```python
+0.1 + 0.2 == 0.3
+```
+
+You're checking if **0.30000000000000004** is equal to **0.3**, which is **not** true.
+
+### Solution:
+
+To avoid this issue, you
+
+Score Q4: 2    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[hard-2] Explain the CAP theorem in simple terms with a real-world example.
+
+Q4 (18.6 tok/s, TTFT 179.4ms):
+Sure! The **CAP theorem** (also known as **CAP theorem** or **Brady's theorem**) is a fundamental concept in computer science, particularly in distributed systems. It states that in a distributed system, it is impossible to simultaneously achieve all three of the following guarantees:
+
+1. **Consistency** – All nodes see the same data at the same time.
+2. **Availability** – Every request receives a response about whether it was successful or not, without the system crashing.
+3. **Partition tolerance** – The system continues to operate despite arbitrary network partitions (i.e., network failures).
+
+So, in simple terms: **You can only choose two out of the three** (consistency, availability, partition tolerance) in a distributed system.
+
+---
+
+### **Real-World Example: A Restaurant Ordering System**
+
+Imagine a restaurant that has multiple locations (branches), and customers can order food online. The system needs to handle orders from different branches, even if one branch's network is down (a network partition).
+
+Let’s say the system has to decide how to handle an order when one branch is offline:
+
+- **Consistency**: All branches must show the same order status (e.g., "Order placed" or "Order canceled").
+- **Availability**: The system must respond to the customer even if one branch is down.
+- **Partition Tolerance**: The system must work even if some branches lose connection.
+
+Now, suppose the restaurant’s system is in a
+
+Q8 (12.2 tok/s, TTFT 163.3ms):
+The **CAP theorem** (also known as **Eisenstadt's theorem**) is a fundamental concept in computer science, particularly in distributed systems. It states that in a distributed system, it is impossible to simultaneously achieve **Consistency**, **Availability**, and **Partition Tolerance**. At most, two of these three properties can be guaranteed.
+
+### The Three Properties:
+
+1. **Consistency**: All nodes in the system see the same data at the same time.  
+2. **Availability**: Every request receives a response, without guaranteeing that the response is correct.  
+3. **Partition Tolerance**: The system continues to operate despite arbitrary network partitions (i.e., some nodes can't communicate with others).
+
+### Real-World Example:
+
+Imagine you're using a **social media platform** that allows users to post messages. The platform is spread across multiple servers in different locations (a distributed system).
+
+#### Scenario: A Network Partition
+
+- A network issue splits the system into two parts: one part of the world (say, the US) and another part (say, Europe).
+- A user in the US posts a message.
+- The system must decide whether to:
+  - **Stay consistent** (make sure the message is visible to everyone, even if it means delaying the response),
+  - **Stay available** (respond immediately, even if the message isn't visible to everyone),
+  - Or **tolerate the partition** (continue operating, even if
+
+Score Q4: 2    Score Q8: 2
+
+────────────────────────────────────────────────────────────────────────────────
+[hard-3] What is the difference between a mutex and a semaphore?
+
+Q4 (18.6 tok/s, TTFT 177.0ms):
+The difference between a **mutex** and a **semaphore** lies in their **purpose**, **behavior**, and **use cases**. Both are synchronization primitives used to control access to shared resources in concurrent programming, but they serve different roles and have distinct characteristics.
+
+---
+
+### ✅ **Mutex (Mutual Exclusion Object)**
+
+A **mutex** (short for **mutual exclusion**) is a synchronization mechanism that ensures **exclusive access** to a shared resource. It is used to prevent multiple threads from accessing the same resource at the same time, which can lead to data corruption or race conditions.
+
+#### Key Characteristics:
+
+- **Exclusive Access**: Only one thread can hold the mutex at a time.
+- **Binary Nature**: A mutex can be in one of two states: **locked** or **unlocked**.
+- **Acquire/Release**: A thread must **acquire** the mutex before accessing the resource and **release** it after.
+- **Deadlock Risk**: If a thread holds a mutex and then waits for another mutex that is held by another thread, a deadlock can occur.
+- **Used for**: Protecting shared data structures, ensuring atomic operations, etc.
+
+#### Example:
+```c
+pthread_mutex_t mutex = PTHREAD_MUTEX_INITIALIZER;
+
+void* thread_func(void* arg) {
+    pthread_mutex_lock(&mutex);  // Acquire the mutex
+    // Access shared resource
+    pthread_mutex_unlock(&mutex); // Release the mutex
+
+Q8 (12.2 tok/s, TTFT 162.4ms):
+The difference between a **mutex** and a **semaphore** lies in their **purpose**, **behavior**, and **use cases**. Both are synchronization primitives used to control access to shared resources in concurrent programming, but they serve different roles and have distinct characteristics.
+
+---
+
+### ✅ **Mutex (Mutual Exclusion Object)**
+
+- **Purpose**: Ensures **exclusive access** to a shared resource.
+- **Behavior**:
+  - A mutex is **binary** (it can be in one of two states: locked or unlocked).
+  - Only one thread can hold the mutex at a time.
+  - When a thread acquires the mutex, it **blocks** other threads from acquiring it until it is released.
+- **Use Case**:
+  - Protects critical sections of code where only one thread should execute at a time.
+  - Used for **mutual exclusion** in shared resource access.
+- **Example**:
+  ```c
+  pthread_mutex_t mutex;
+  pthread_mutex_lock(&mutex);  // Acquire the mutex
+  // Critical section
+  pthread_mutex_unlock(&mutex);  // Release the mutex
+  ```
+
+---
+
+### ✅ **Semaphore**
+
+- **Purpose**: Controls **access to a resource** that can be used by multiple threads (or processes) simultaneously.
+- **Behavior**:
+  - A semaphore has an **integer value** that represents the number of available resources.
+  - It can be **binary**
+
+Score Q4: 2    Score Q8: 2
+

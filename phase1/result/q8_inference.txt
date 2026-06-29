@@ -1,0 +1,30 @@
+Loading q8 model from qwen3-4b-q8_0.gguf ...
+Loaded in 3.57s
+
+────────────────────────────────────────────────────────────
+  Baseline generation — Q8 model
+────────────────────────────────────────────────────────────
+
+[short] prompt (30 chars)
+  TTFT:         193.6ms
+  Decode time:  16053.0ms
+  Total:        16246.5ms
+  Tokens:       201 @ 12.5 tok/s
+  Output:       Also, can you explain why it's the capital?
+
+The capital of France is Paris. It serves as the polit...
+
+[medium] prompt (61 chars)
+  TTFT:         153.7ms
+  Decode time:  15914.8ms
+  Total:        16068.5ms
+  Tokens:       201 @ 12.6 tok/s
+  Output:       The first paragraph should explain the difference in terms of reliability and error checking, and t...
+
+[long] prompt (162 chars)
+  TTFT:         166.0ms
+  Decode time:  15923.5ms
+  Total:        16089.5ms
+  Tokens:       201 @ 12.6 tok/s
+  Output:       Also, provide an example of a real-world application where hash tables are used, and explain why th...
+
