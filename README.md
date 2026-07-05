@@ -62,7 +62,7 @@ python phase2/bench.py --concurrency 10 --requests 10
 ## Project Structure
 
 ```
-p1-inference-server/
+inference-server/
 ├── models/                    # Downloaded GGUF files (gitignored)
 ├── phase1/
 │   ├── infer.py               # Model loading, generate(), warmup()
@@ -80,6 +80,11 @@ p1-inference-server/
 │   ├── eviction.py            # Reject / truncate / evict-oldest strategies (load-bearing)
 │   ├── ttft_vs_length.py      # TTFT scaling with prompt length
 │   └── results/               # Experiment outputs
+├── phase4/
+│   ├── bench.py               # Full sweep across concurrency levels
+│   ├── plot.py                # Throughput-latency curve plot
+│   ├── findings.md            # One-page findings doc (fill in after running)
+│   └── results/               # JSON results + PNG plot
 ├── learnings.md               # Running notes on what each phase taught
 ├── outline.md                 # Project plan
 └── README.md                  # This file — all commands to reproduce
@@ -99,6 +104,28 @@ python phase3/eviction.py
 
 # 3.4: TTFT vs prompt length
 python phase3/ttft_vs_length.py
+```
+
+## Phase 4 — Benchmarking + Findings
+
+```bash
+pip install matplotlib
+
+# Run full sweep for each quant (server must be running with matching QUANTIZATION)
+# Terminal 1:
+QUANTIZATION=q4 MODE=batched python -m phase2.server
+# Terminal 2:
+python phase4/bench.py --quant q4
+
+# Restart server for q8, then:
+QUANTIZATION=q8 MODE=batched python -m phase2.server
+python phase4/bench.py --quant q8
+
+# Plot throughput-latency curves (needs both result files)
+python phase4/plot.py
+
+# Fill in real numbers in:
+# phase4/findings.md
 ```
 
 ## Key configs

@@ -23,7 +23,8 @@ from phase1.infer import load_model, generate, warmup
 from phase2.scheduler import BatchScheduler, InferenceRequest
 
 # ── Config ───────────────────────────────────────────────────────────────────
-QUANTIZATION = "q4"
+import os
+QUANTIZATION = os.environ.get("QUANTIZATION", "q4")
 
 # ── App startup ───────────────────────────────────────────────────────────────
 @asynccontextmanager
