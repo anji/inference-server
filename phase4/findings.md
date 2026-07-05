@@ -20,8 +20,6 @@
 
 ## 2. Throughput-Latency Curve
 
-*(Fill in after running `python phase4/bench.py --quant q4` and `--quant q8`)*
-
 | Concurrency | Q4 req/s | Q8 req/s | Q4 TTFT p99 | Q8 TTFT p99 |
 |-------------|----------|----------|-------------|-------------|
 | 1 | 0.16 | 0.107 | 267.8ms| 332.7ms |
@@ -56,9 +54,7 @@ See `phase4/results/throughput_latency.png` for the curve.
 
 ## 4. TTFT vs Prompt Length
 
-*(Fill in after running `python phase3/ttft_vs_length.py`)*
-
-For q4
+Q4_K_M model:
 | Prompt tokens | TTFT (ms) |
 |--------------|-----------|
 | 100 | 600.1 |

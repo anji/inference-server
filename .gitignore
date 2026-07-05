@@ -1,4 +1,6 @@
 models/
+.venv/
 __pycache__/
 *.pyc
-.venv/
+*.pyo
+.DS_Store
