@@ -164,5 +164,107 @@ Batching breaks this relationship only when the forward pass is truly parallel.
 
 No separate VRAM — unified memory is shared between CPU and GPU. Measure model footprint via process RSS delta before/after model load (`psutil.Process().memory_info().rss`).
 
-KV cache (Phase 3) lives in this same unified memory pool and grows with sequence length — separate from weights, not quantized, stored in float16.
+KV cache lives in this same unified memory pool and grows with sequence length — separate from weights, not quantized, stored in float16.
+
+---
+
+## Phase 3: KV Cache
+
+### What Q, K, V actually are
+
+The transformer attention mechanism gives each token three vectors:
+
+```
+Q (Query)  = "what am I searching for in the context?"
+K (Key)    = "what do I advertise I contain?"
+V (Value)  = "what do I actually hand over if someone attends to me?"
+```
+
+Attention math for token i:
+```
+score(i, j)  = Q_i · K_j          (dot product = how relevant j is to i)
+weights      = softmax(all scores) (normalize to sum to 1)
+output_i     = sum(weight_j × V_j) (weighted mix of what everyone contributes)
+```
+
+K and V are separate because what a token advertises (K, optimised for being found) and what it contributes (V, optimised for being useful) can differ. The model learns both during training.
+
+### Why only K and V are cached
+
+- **Q** is only needed when generating that specific token. Once generated, its Q is never used again.
+- **K and V** are what a token offers to every future token. They never change once computed.
+
+So: compute K and V for each token once, store them, reuse across all future decode steps. Without the cache, every decode step would recompute K and V for all previous tokens from scratch.
+
+### KV cache size per token
+
+```
+2 (K + V) × n_layers × n_kv_heads × head_dim × 2 bytes (float16)
+
+Qwen3-4B: 2 × 28 × 8 × 128 × 2 = 112 KB per token
+Full 4096-token context: ~448 MB of KV cache
+```
+
+### Where everything lives
+
+```
+GPU VRAM:
+  - model weights (~2.5GB for Q4) — static, loaded once, never cleared
+  - KV cache — dynamic, grows during a request, cleared between requests
+
+CPU RAM (service layer):
+  - conversation history as TEXT
+  - request queue, business logic
+```
+
+These are different things. The service layer holds text. The KV cache is on the GPU.
+
+### LLMs are stateless between requests
+
+The model has no memory between calls. Every new message, the service layer reconstructs the full conversation history as text and sends it from scratch. The GPU computes fresh K and V for every token on every request.
+
+```
+Turn 3 request: [system] [user:hi] [assistant:hello] [user:2+2?] [assistant:4] [user:why?]
+                 ←── entire history sent again ──────────────────────────────────────────→
+```
+
+The KV cache within a single request is stateful (grows token by token). Between requests it is cleared. "Stateless" means between conversations, not within them.
+
+### Context window composition
+
+Every token in the context window counts from the same n_ctx budget:
+```
+n_ctx = prompt_tokens + generated_tokens
+      = (system + history + current_question) + response_so_far
+```
+
+"Remaining slots" = n_ctx − prompt_tokens = maximum response length before the model hits the ceiling mid-decode.
+
+### KV cache eviction strategies
+
+When prompt + history exceeds n_ctx, the serving layer has three options before sending to the GPU:
+
+| Strategy | What happens | Quality impact |
+|----------|-------------|----------------|
+| **Reject** | Return error to client | No degradation, just failure |
+| **Truncate** | Drop oldest tokens, keep newest | Loses early context (needle at start = gone) |
+| **Evict with prefix** | Keep system prompt + newest tokens, drop middle | Preserves key facts in system prompt |
+
+The eviction decision is made by the serving layer (on text). The KV cache being evicted is on the GPU. The serving layer controls what goes in; the GPU holds what's already there.
+
+### Prefix caching (production)
+
+In vLLM / SGLang, the system prompt's KV vectors are computed once and kept in GPU VRAM permanently across all requests. The serving layer tracks which tokens already have cached K/V so it only runs prefill for new tokens. Same system prompt across 1000 requests → prefill cost paid once.
+
+### TTFT scales with prompt length
+
+Prefill is one forward pass over all prompt tokens. Each token attends to all previous tokens (O(n²) attention). TTFT grows roughly linearly with prompt length in practice:
+
+```
+100-token prompt  → TTFT ~X ms
+500-token prompt  → TTFT ~3–4× longer
+2000-token prompt → TTFT ~10–15× longer
+```
+
+This is why large system prompts hurt latency. Every request pays the prefill cost for the entire system prompt unless prefix caching is in use.
 

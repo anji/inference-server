@@ -1,0 +1,128 @@
+Loading q4 model from qwen3-4b-q4_k_m.gguf ...
+Loaded in 0.67s
+
+============================================================
+  Context Limit Probe   (n_ctx = 4096)
+  Question: "What does HTTP stand for?"
+============================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~256 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :    224
+    question tokens :     33
+    ─────────────────────
+    total in cache  :    257  (6.3% of n_ctx)
+    remaining slots :   3839  (available for response)
+
+  TTFT (prefill):  1373.7ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|> HTTP stands
+    for **HyperText Transfer Protocol**. It is the protocol
+    used to transfer data over the web, enabling
+    communication between web browsers and servers to
+    retrieve and send information. <|im_end|>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~512 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :    480
+    question tokens :     33
+    ─────────────────────
+    total in cache  :    513  (12.5% of n_ctx)
+    remaining slots :   3583  (available for response)
+
+  TTFT (prefill):  2545.5ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>
+    <|im_start|>assistant <|im_end|> <|im_start|>assistant
+    <|im_end|> <|im_start|>assistant <|im_end
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~1024 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :    992
+    question tokens :     33
+    ─────────────────────
+    total in cache  :   1025  (25.0% of n_ctx)
+    remaining slots :   3071  (available for response)
+
+  TTFT (prefill):  5131.9ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>
+    <|im_start|>assistant <|im_end|>> <|im_start|>assistant
+    <|im_end|>> <|im_start|>assistant <|
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~2048 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :   2016
+    question tokens :     33
+    ─────────────────────
+    total in cache  :   2049  (50.0% of n_ctx)
+    remaining slots :   2047  (available for response)
+
+  TTFT (prefill):  11166.6ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>>
+    <|im_start|>assistant <|im_end|>> <|im_start|>assistant
+    <|im_end|>> <|im_start|>assistant <
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~3500 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :   2941
+    question tokens :     33
+    ─────────────────────
+    total in cache  :   2974  (72.6% of n_ctx)
+    remaining slots :   1122  (available for response)
+
+  TTFT (prefill):  17180.7ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>>
+    <|im_start|>assistant <|im_end|>> <|im_start|>assistant
+    <|im_end|>> <|im_start|>assistant <
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~3900 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :   2941
+    question tokens :     33
+    ─────────────────────
+    total in cache  :   2974  (72.6% of n_ctx)
+    remaining slots :   1122  (available for response)
+
+  TTFT (prefill):  17144.9ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>>
+    <|im_start|>assistant <|im_end|>> <|im_start|>assistant
+    <|im_end|>> <|im_start|>assistant <
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Target: ~4050 tokens  |  n_ctx: 4096
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  KV cache composition:
+    filler tokens   :   2941
+    question tokens :     33
+    ─────────────────────
+    total in cache  :   2974  (72.6% of n_ctx)
+    remaining slots :   1122  (available for response)
+
+  TTFT (prefill):  17231.7ms
+  Status:          OK
+  Response:
+    <|im_end|> <|im_start|>assistant <|im_end|>>
+    <|im_start|>assistant <|im_end|>> <|im_start|>assistant
+    <|im_end|>> <|im_start|>assistant <

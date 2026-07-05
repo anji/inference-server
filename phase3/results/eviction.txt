@@ -1,0 +1,26 @@
+Loading q4 model from qwen3-4b-q4_k_m.gguf ...
+Loaded in 1.84s
+
+Needle: 'DELTA-7' | max_ctx=512 tokens
+─────────────────────────────────────────────────────────────────
+  Strategy  Input toks      TTFT      Status  Output
+─────────────────────────────────────────────────────────────────
+    reject         568         —    REJECTED  —
+  truncate         511  2530.5ms          OK  —
+     evict         511  2501.6ms          OK  —
+
+
+Needle: 'DELTA-7' | max_ctx=1024 tokens
+─────────────────────────────────────────────────────────────────
+  Strategy  Input toks      TTFT      Status  Output
+─────────────────────────────────────────────────────────────────
+    reject         867  4373.5ms          OK  <|im_end|>
+<|im_start|>assistant
+<|im_en
+  truncate         867  4425.4ms          OK  <|im_end|>
+<|im_start|>assistant
+<|im_en
+     evict         867  4360.4ms          OK  <|im_end|>
+<|im_start|>assistant
+<|im_en
+

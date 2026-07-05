@@ -63,21 +63,42 @@ python phase2/bench.py --concurrency 10 --requests 10
 
 ```
 p1-inference-server/
-├── models/                   # Downloaded GGUF files (gitignored)
+├── models/                    # Downloaded GGUF files (gitignored)
 ├── phase1/
-│   ├── infer.py              # Model loading, generate(), warmup()
-│   ├── download_models.py    # HuggingFace download script
-│   ├── quality_eval.py       # 20-prompt quality comparison
-│   └── result/               # Benchmark and quality outputs
+│   ├── infer.py               # Model loading, generate(), warmup()
+│   ├── download_models.py     # HuggingFace download script
+│   ├── quality_eval.py        # 20-prompt quality comparison
+│   └── result/                # Benchmark and quality outputs
 ├── phase2/
-│   ├── server.py             # FastAPI server (delegate)
-│   ├── scheduler.py          # Batch scheduler — implement this yourself
-│   ├── scheduler_reference.py# Working reference solution
-│   ├── bench.py              # Concurrency benchmark
-│   └── results/              # Benchmark outputs
-├── learnings.md              # Running notes on what each phase taught
-├── outline.md                # Project plan
-└── requirements.txt
+│   ├── server.py              # FastAPI server (delegate)
+│   ├── scheduler.py           # Batch scheduler (load-bearing)
+│   ├── bench.py               # Concurrency benchmark
+│   └── results/               # Benchmark outputs
+├── phase3/
+│   ├── kv_monitor.py          # Watch KV cache grow token by token (load-bearing)
+│   ├── ctx_limit.py           # Find context length ceiling
+│   ├── eviction.py            # Reject / truncate / evict-oldest strategies (load-bearing)
+│   ├── ttft_vs_length.py      # TTFT scaling with prompt length
+│   └── results/               # Experiment outputs
+├── learnings.md               # Running notes on what each phase taught
+├── outline.md                 # Project plan
+└── README.md                  # This file — all commands to reproduce
+```
+
+## Phase 3 — KV Cache
+
+```bash
+# 3.1: Watch KV cache grow token by token (load-bearing)
+python phase3/kv_monitor.py
+
+# 3.2: Find the practical context length ceiling
+python phase3/ctx_limit.py
+
+# 3.3: KV cache eviction strategies + quality test (load-bearing)
+python phase3/eviction.py
+
+# 3.4: TTFT vs prompt length
+python phase3/ttft_vs_length.py
 ```
 
 ## Key configs
