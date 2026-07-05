@@ -1,8 +1,8 @@
 # LLM Inference Server from Scratch
 
-A minimal inference server built to understand what actually happens between "request arrives" and "token streams back" — the mechanics most engineers know from blog posts but haven't touched directly.
+A minimal inference server built to understand what actually happens between "request arrives" and "token streams back".
 
-Built with `llama-cpp-python` on Apple Silicon (Metal). No Ollama, no vLLM — the serving loop is written by hand.
+Built with `llama-cpp-python` on Apple Silicon (Metal). No Ollama, no vLLM.
 
 **Covers:** quantization tradeoffs · KV cache mechanics · continuous batching · TTFT vs throughput · context window limits · eviction strategies
 
